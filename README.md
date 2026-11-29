@@ -77,12 +77,6 @@ chmod +x main
 
 If the executable cannot start due to a runtime-library mismatch, use the **PetaLinux 2019.1 SDK/sysroot** for cross-compilation instead of your distribution's generic ARM compiler.
 
-## Notes
-
-- The `system-user.dtsi` content is maintained in its **own file**, not duplicated in the Markdown documentation.
-- Boot files are copied to the SD card's **FAT32** partition; `rootfs.tar.gz` is extracted to its **EXT4** partition.
-- Kernel-only updates usually require replacing `image.ub`, not overwriting the persistent EXT4 root filesystem.
-
 ## Ethernet and LED control
 
 DHCP is enabled by default when the board is connected to a router. For a direct PC connection, log in through UART to assign a static IP. You can also turn off the LEDs from UART if you want. See [DesignFlow.md — Ethernet configuration](DesignFlow.md#13--ethernet-configuration) and [DesignFlow.md — Turn off the LEDs](DesignFlow.md#14--turn-off-the-leds-optional).

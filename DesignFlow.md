@@ -199,22 +199,24 @@ Alternatively, for a direct Ethernet connection to your PC without a router, use
 On the Zynq UART terminal, run:
 
 ```bash
-ifconfig eth0 10.1.1.3 netmask 255.255.255.0 up
+vi /etc/udhcpc.d/90static
 ```
-
-Or run the included [Scripts/EthStatic.sh](Scripts/EthStatic.sh) if you've copied it to the board:
+Press i and paste content included [Scripts/Static.sh](Scripts/Static.sh) and to save and exit press escape button and enter :wq finally press enter and run on the board:
 
 ```bash
-sh /home/root/Scripts/EthStatic.sh
+chmod +x /etc/udhcpc.d/90static
 ```
-
-Configure your PC's Ethernet interface with an IP on the same network, e.g. `10.1.1.2/24` (replace the interface name with your own):
+Reboot now :
 
 ```bash
-sudo ip addr add 10.1.1.2/24 dev enxdc3262b5b021
-sudo ip link set enxdc3262b5b021 up
-ping 10.1.1.3
+reboot
 ```
+After Login again check if everything worked correctly u should see an output that corresponds to static config we made:
+
+```bash
+ifconfig eth0 | grep "inet "
+```
+Configure your PC's Ethernet interface with an IP on the same network, e.g. `10.1.1.2/24`
 
 You can now SSH to the board at `10.1.1.3`. This `ifconfig` setting is temporary and must be applied again after reboot.
 
@@ -230,10 +232,10 @@ echo 0 > /sys/class/leds/led1/brightness
 Or run the included [Scripts/turnoffled.sh](Scripts/turnoffled.sh) if it is on the board:
 
 ```bash
-sh /home/root/Scripts/turnoffled.sh
+./turnoffled.sh
 ```
 
-To copy both scripts to the board once Ethernet/SSH is available, run from your PC (replace the IP if using DHCP):
+To copy scripts to the board once Ethernet/SSH is available, run from your PC (replace the IP if using DHCP):
 
 ```bash
 scp -O -oHostKeyAlgorithms=+ssh-rsa -r Scripts root@10.1.1.3:/home/root/
