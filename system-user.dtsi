@@ -1,0 +1,78 @@
+/include/ "system-conf.dtsi"
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+
+#define GPIO_ACTIVE_HIGH 0
+#define GPIO_ACTIVE_LOW  1
+
+/ {
+    model = "Puzhi Electronic Technology (Shanghai) Co., Ltd PZ-ZYNQ7000 Development Board";
+
+    compatible = "PZ,zynq-7010", "xlnx,zynq-7000";
+
+    usb_phy0: phy0@e0002000 {
+        compatible = "ulpi-phy";
+        #phy-cells = <0>;
+        reg = <0xe0002000 0x1000>;
+        view-port = <0x0170>;
+        drv-vbus;
+    };
+
+    leds {
+        compatible = "gpio-leds";
+
+        gpio-led1 {
+            label = "led0";
+            gpios = <&gpio0 56 GPIO_ACTIVE_HIGH>;
+            linux,default-trigger = "heartbeat";
+        };
+
+        gpio-led2 {
+            label = "led1";
+            gpios = <&gpio0 57 GPIO_ACTIVE_HIGH>;
+            linux,default-trigger = "heartbeat";
+        };
+    };
+
+    keys {
+        compatible = "gpio-keys";
+        autorepeat;
+
+        gpio-key1 {
+            label = "key0";
+            gpios = <&gpio0 54 GPIO_ACTIVE_LOW>;
+            linux,code = <KEY_UP>;
+            gpio-key,wakeup;
+            autorepeat;
+        };
+
+        gpio-key2 {
+            label = "key1";
+            gpios = <&gpio0 55 GPIO_ACTIVE_LOW>;
+            linux,code = <KEY_DOWN>;
+            gpio-key,wakeup;
+            autorepeat;
+        };
+    };
+};
+
+&i2c0 {
+    clock-frequency = <100000>;
+
+    eeprom@50 {
+        compatible = "atmel,24c128";
+        reg = <0x50>;
+        pagesize = <32>;
+    };
+};
+
+&usb0 {
+    status = "okay";
+    dr_mode = "host";
+    usb-phy = <&usb_phy0>;
+};
+
+&uart0 {
+    u-boot,dm-pre-reloc;
+};
