@@ -76,7 +76,3 @@ chmod +x main
 ```
 
 If the executable cannot start due to a runtime-library mismatch, use the **PetaLinux 2019.1 SDK/sysroot** for cross-compilation instead of your distribution's generic ARM compiler.
-
-## Ethernet and LED control
-
-DHCP is enabled by default when the board is connected to a router. For a direct PC connection, log in through UART to assign a static IP. You can also turn off the LEDs from UART if you want. See [DesignFlow.md — Ethernet configuration](DesignFlow.md#13--ethernet-configuration) and [DesignFlow.md — Turn off the LEDs](DesignFlow.md#14--turn-off-the-leds-optional).
