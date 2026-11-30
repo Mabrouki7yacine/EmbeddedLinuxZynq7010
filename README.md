@@ -21,8 +21,8 @@ EmbeddedLinuxZynq7010/
 - [DesignFlow.md](DesignFlow.md): PetaLinux project creation, configuration, build, and SD card deployment.
 - [system-user.dtsi](system-user.dtsi): Device Tree additions for GPIO LEDs, keys, EEPROM, and USB Host.
 - [TestCode/main.c](TestCode/main.c): Simple userspace C program for cross-compilation and execution on the board.
-- [Scripts/EthStatic.sh](Scripts/EthStatic.sh): Assigns `10.1.1.3` to `eth0` for a direct Ethernet connection.
-- [Scripts/turnoffled.sh](Scripts/turnoffled.sh): Turns off both Device Tree GPIO LEDs.
+- [Scripts/EthStatic.sh](Scripts/Static.sh): Assigns `10.1.1.3` to `eth0` for a direct Ethernet connection (a fallback if DHCP fails).
+- [Scripts/turnoffled.sh](Scripts/turnoffled.sh): Turns off both GPIO LEDs.
 
 ## Cross-compile `TestCode/main.c` and run it on Zynq
 
